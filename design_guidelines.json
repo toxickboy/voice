@@ -1,0 +1,104 @@
+{
+  "theme": "dark",
+  "archetype": "Swiss & High-Contrast (Studio Console Variant)",
+  "global_rules": {
+    "no_purple": true,
+    "no_inter": true,
+    "testing_ids": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "palette": {
+    "hsl": {
+      "app_bg": "240 14% 3%",
+      "surface": "240 11% 7%",
+      "surface_elevated": "240 10% 11%",
+      "glass": "240 14% 3%",
+      "primary": "186 100% 50%",
+      "secondary": "43 100% 50%",
+      "destructive": "0 100% 65%",
+      "success": "72 100% 50%",
+      "text_high": "0 0% 100%",
+      "text_muted": "240 4% 56%",
+      "text_disabled": "240 5% 26%",
+      "border": "240 5% 15%"
+    },
+    "waveform_colors": [
+      "hsl(186, 100%, 50%)",
+      "hsl(72, 100%, 50%)",
+      "hsl(43, 100%, 50%)",
+      "hsl(0, 100%, 65%)"
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "ui": "Chivo",
+      "data": "JetBrains Mono"
+    },
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap",
+    "rules": {
+      "headings": "font-ui font-bold tracking-tight text-white",
+      "body": "font-ui text-base text-muted",
+      "timecode": "font-data text-4xl tracking-tighter text-white",
+      "labels": "font-ui text-[10px] tracking-[0.2em] uppercase text-muted",
+      "metrics": "font-data text-xs text-primary"
+    }
+  },
+  "layout": {
+    "structure": "Asymmetric Bento DAW",
+    "sections": {
+      "app_container": "h-screen w-full flex flex-col bg-app_bg overflow-hidden relative",
+      "main_workspace": "flex flex-1 overflow-hidden p-4 gap-4 pb-32",
+      "track_list_left": "w-[280px] flex-shrink-0 flex flex-col gap-2 border-r border-border pr-4",
+      "timeline_center": "flex-1 flex flex-col min-w-0 bg-surface rounded-md border border-border relative overflow-hidden",
+      "inspector_right": "w-[320px] flex-shrink-0 bg-surface_elevated rounded-md border border-border p-6 flex flex-col gap-8 overflow-y-auto",
+      "transport_bottom": "fixed bottom-6 left-1/2 -translate-x-1/2 h-[72px] px-8 rounded-full bg-glass/80 backdrop-blur-2xl border border-border/50 shadow-[0_12px_48px_rgba(0,0,0,0.8)] flex items-center gap-8 z-50"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-black font-ui font-bold px-6 py-2 rounded-sm hover:brightness-110 active:translate-y-px transition-all",
+      "icon_ghost": "p-2 rounded-sm text-muted hover:text-white hover:bg-white/5 transition-colors",
+      "record": "bg-destructive/20 text-destructive border border-destructive/50 hover:bg-destructive hover:text-white"
+    },
+    "sliders": {
+      "track": "h-1 bg-border rounded-full",
+      "thumb": "w-3 h-6 bg-white rounded-sm shadow-md cursor-grab active:cursor-grabbing hover:bg-primary transition-colors",
+      "eq_fader": "w-1 h-32 bg-border mx-auto relative rounded-full",
+      "eq_thumb": "w-6 h-3 bg-white absolute left-1/2 -translate-x-1/2 rounded-sm"
+    },
+    "panels": {
+      "glass_accent": "bg-white/5 backdrop-blur-md border border-white/10 rounded-md p-4"
+    },
+    "waveform_track": {
+      "container": "relative h-24 w-full bg-app_bg border-b border-border flex items-center group",
+      "ruler": "absolute top-0 w-full h-6 border-b border-border flex items-end text-[10px] font-data text-muted px-2 bg-surface/50 z-10"
+    },
+    "effects_panel": {
+      "knob_style": "w-12 h-12 rounded-full border-2 border-border bg-surface relative flex items-center justify-center after:content-[''] after:absolute after:top-1 after:w-1 after:h-3 after:bg-primary after:rounded-full"
+    }
+  },
+  "motion": {
+    "hover": "transition-all duration-150 ease-out",
+    "panels": "transition-transform duration-300 cubic-bezier(0.16, 1, 0.3, 1)",
+    "playhead": "transition-none"
+  },
+  "media_urls": {
+    "bg_texture": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/a9972be7-a4de-404f-bce6-618a67833aeb/images/4a1193a56014783de119f44d6b88445fa2ff8d884df4eae9cc5081b3ddec1122.png",
+      "description": "Seamless dark subtle film grain texture. Apply as a fixed inset-0 div with pointer-events-none, mix-blend-overlay, and opacity 5% over the entire app."
+    },
+    "empty_state_art": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/a9972be7-a4de-404f-bce6-618a67833aeb/images/c6f598b79374c3c6b959c2c5bb749e9396676e520ef237956d6a03bab6d8791d.png",
+      "description": "Minimalist abstract 3D audio waveform art. Use for empty state or welcome screen background when no audio is imported, blending with a black gradient."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Load Google Fonts strictly: Chivo and JetBrains Mono.",
+    "Do NOT use Shadcn Card components for the main layout. Build the bento grid DAW using raw flex/grid and Tailwind for absolute layout control.",
+    "Use standard Radix/Shadcn UI for the dropdowns (export format), but strip out the vercel look. Make borders sharp and 1px wide.",
+    "For the audio waveforms, you will likely need Wavesurfer.js or a WebAudio Canvas implementation. Apply the 'waveform_colors' to these visualizations procedurally.",
+    "Implement the background noise texture globally using the provided bg_texture URL and mix-blend-overlay.",
+    "Apply `data-testid` attributes to every button, slider, and interactive element for robust automated testing.",
+    "Maintain a stark, hardware-console studio aesthetic. Avoid any soft drop shadows; rely on 1px solid borders for separation.",
+    "Do NOT use purple or teal. Stick strictly to Obsidian/Charcoal with Electric Cyan and Amber accents."
+  ]
+}
